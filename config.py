@@ -1,3 +1,47 @@
 MODEL = "gemini-3.5-flash-lite"
 LANGUAGES = ["English","Hindi","Hinglish"]
 LEVELS = ["Beginner","Intermediate","Advanced"]
+
+NOTES_SCHEMA={
+    "type":"object",
+    "properties":{
+        "title":{"type":"string"},
+        "summary":{"type":"string"},
+        "chapters":{
+            "type":"array",
+            "items":{
+                "type":"object",
+                "properties":{
+                    "start":{"type":"string"},
+                    "heading":{"type":"string"},
+                    "key_points":{
+                        "type":"array",
+                        "items":{"type":"string"}
+                    }
+                },
+                "required":["start","heading","key_points"]
+            }
+        },
+        "key_terms":{
+            "type":"array",
+            "items":{
+                "type":"object",
+                "properties":{
+                    "term":{"type":"string"},
+                    "defination":{"type":"string"},
+                },
+                "required":["term","defination"]
+            }
+        }
+    },
+    "required":["title","summary","chapters","key_terms"]
+}
+
+NOTES_PROMPT=""" Watch this Youtube Lecture Video carefully and create a structured notes for study.
+RULES Are :1.Use both what is shown(slides,code,whiteboard)
+           2.Split the video into chapters in time order,with the real start time as MM:SS or HH:MM:SS
+           3.write 3-6 short key points per chapter
+           4.List key terms with one-line defination
+           5.write for a {level} audience in {language}
+           6.Include only what is in video"""
+

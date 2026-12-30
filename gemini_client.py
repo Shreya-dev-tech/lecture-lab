@@ -7,3 +7,10 @@ def get_client():
     if not key:
         return None
     return genai.Client(api_key=key)
+
+def video_part(youtube_link):
+    return{
+        "type":"video",
+        "uri":youtube_link,
+    }
+
