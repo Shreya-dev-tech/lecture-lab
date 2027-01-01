@@ -20,7 +20,7 @@ def video_part(youtube_link):
     }
 
 def call_gemini(client,contents,log,step,schema = None):
-    start = time.time
+    start = time.time()
 
     if schema is not None:
         interaction = client.interactions.create(
@@ -33,21 +33,20 @@ def call_gemini(client,contents,log,step,schema = None):
             },
         )
     else:
-        interaction = client.interaction.create(
+        interaction = client.interactions.create(
             model = MODEL,
             input = contents,
         )
-    start= time()
-    seconds = round(time.time-start,2)
+    seconds = round(time.time()-start,2)
 
     log.append({
         "step": step,
         "seconds":seconds,
         "input_tokens": interaction.usage.total_input_tokens,
-        "output_tokens": interaction.usage.output_text,
+        "output_tokens": interaction.usage.total_output_tokens,
     })
     if schema:
-        return json.load(interaction.output_text)
+        return json.loads(interaction.output_text)
     else:
         return interaction.output_text
 

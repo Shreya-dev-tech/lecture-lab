@@ -21,15 +21,16 @@ print(result)
 
 client = get_client()
 log=[]
+link = "https://www.youtube.com/watch?v=9hE5-98ZeCg" 
 notes = extract_notes(
     client,
-    "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+    link,
     "Beginner",
-    "Hinglish",
+    "English",
     log,
 )
 
-print("\n TITLE : ",notes("title"))
+print("\n TITLE : ",notes["title"])
 for ch in notes["chapters"]:
     print(ch["start"],ch["heading"])
 print(log)
