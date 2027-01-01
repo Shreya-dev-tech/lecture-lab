@@ -1,5 +1,5 @@
 def yt_id(uri):
-    uri=uri.strip
+    uri=uri.strip()
     if "watch?v" in uri:
             id = uri.split("watch?v=")[1]
     elif "youtu.be" in uri:

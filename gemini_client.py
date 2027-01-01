@@ -56,7 +56,7 @@ def extract_notes(client,youtube_link,level,language,log):
         video_part(youtube_link),
         {
             "type":"text",
-            "text":"prompt",
+            "text":prompt,
         },
     ]
     return call_gemini(client,input_list,log,"notes",NOTES_SCHEMA)
