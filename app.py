@@ -1,8 +1,9 @@
 import streamlit
 import streamlit as st 
+import random
 from google import genai
 from config import LANGUAGES,LEVELS
-from gemini_client import extract_notes,get_client
+from gemini_client import extract_notes,get_client,make_flashcards
 from helpers import yt_id
 
 DEFAULTS={
@@ -78,4 +79,14 @@ with st.sidebar:
             st.header(st.session_state.notes["title"])
             st.header(st.session_state.notes["summary"])
         tab1,tab2,tab3 = st.tabs(["Flashcards","Quiz","Usage"])
-        
+
+def show_flashcards_tab(client,count,language):
+    if st.session_state.cards is None:
+        if st.button("Generate Flashcards"):
+            st.session_state.cards = make_flashcards(
+                client,
+                st.session_state.notes,
+                count,
+                
+            )
+    

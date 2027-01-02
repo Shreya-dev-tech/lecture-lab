@@ -1,7 +1,7 @@
 from config import MODEL
 from dotenv import load_dotenv
 from google import genai
-from config import NOTES_PROMPT,NOTES_SCHEMA
+from config import NOTES_PROMPT,NOTES_SCHEMA,FLASHCARD_PROMPT,FLASHCARD_SCHEMA
 import json
 import time
 import os
@@ -60,3 +60,12 @@ def extract_notes(client,youtube_link,level,language,log):
         },
     ]
     return call_gemini(client,input_list,log,"notes",NOTES_SCHEMA)
+
+def make_flashcards(client,notes,count,language,log):
+    prompt = FLASHCARD_PROMPT.format(
+        count = count,
+        language = language,
+        notes = json.dumps(notes)
+    )
+    result = call_gemini(client,prompt,log,"flashcards",FLASHCARD_SCHEMA)
+    return result["cards"]

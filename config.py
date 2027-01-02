@@ -45,3 +45,24 @@ RULES Are :1.Use both what is shown(slides,code,whiteboard)
            5.write for a {level} audience in {language}
            6.Include only what is in video"""
 
+FLASHCARD_SCHEMA = {
+    "type":"object",
+    "properties":{
+        "cards":{
+            "type":"array",
+            "items":{
+                "type":"object",
+                "properties":{
+                    "front":"string",
+                    "back":"string",
+                },
+                "required":["front","back"],
+            },
+        }
+    },
+    "required":["cards"]
+}
+
+FLASHCARD_PROMPT = """Must ask for {count} flashcards in {language},made from {notes}.
+The front is a short question,the back a 1-2 line answer.
+Notes : {notes}"""
