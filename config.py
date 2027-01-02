@@ -66,3 +66,29 @@ FLASHCARD_SCHEMA = {
 FLASHCARD_PROMPT = """Must ask for {count} flashcards in {language},made from {notes}.
 The front is a short question,the back a 1-2 line answer.
 Notes : {notes}"""
+
+QUIZ_SCHEMA ={
+    "type":"object",
+    "properties":{
+        "questions":{
+            "type":"array",
+            "items":{
+                "type":"object",
+                "properties":{
+                    "question":{"type":"string"},
+                    "options":{
+                        "type":"array",
+                        "item":{"type":"string"},
+                    },
+                    "correct_index":{"type":"integer"},
+                    "explanation":{"type":"string"},
+                },
+                "required":["question","options","correct_idex","explanation"],
+            },
+        }
+    },
+    "required":["questions"],
+}
+
+QUIZ_PROMPT="""Must ask for {count}--Question Quiz ffrom {notes} in {language},With exactly 4 options,One correct answer,correct_index starting at 0,
+believable wrong options and a 1-2 line explanation"""

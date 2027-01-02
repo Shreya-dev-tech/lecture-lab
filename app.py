@@ -71,7 +71,7 @@ def show_flashcards_tab(client,count,language):
                 st.session_state.log
             )
             st.rerun()
-            return
+        return
     cards = st.session_state.cards
     pos = st.session_state.card_pos % len(cards)
     card = cards[pos]

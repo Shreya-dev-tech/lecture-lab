@@ -1,7 +1,7 @@
 from config import MODEL
 from dotenv import load_dotenv
 from google import genai
-from config import NOTES_PROMPT,NOTES_SCHEMA,FLASHCARD_PROMPT,FLASHCARD_SCHEMA
+from config import NOTES_PROMPT,NOTES_SCHEMA,FLASHCARD_PROMPT,FLASHCARD_SCHEMA,QUIZ_PROMPT,QUIZ_SCHEMA
 import json
 import time
 import os
@@ -69,3 +69,12 @@ def make_flashcards(client,notes,count,language,log):
     )
     result = call_gemini(client,prompt,log,"flashcards",FLASHCARD_SCHEMA)
     return result["cards"]
+
+def make_quiz(client,notes,count,language,log):
+    prompt = QUIZ_PROMPT.format(
+        count = count,
+        language = language,
+        notes = json.dumps(notes)
+    )
+    result = call_gemini(client,prompt,log,"quiz",QUIZ_SCHEMA)
+    return result["questions"]
