@@ -53,8 +53,8 @@ FLASHCARD_SCHEMA = {
             "items":{
                 "type":"object",
                 "properties":{
-                    "front":"string",
-                    "back":"string",
+                    "front":{"type":"string"},
+                    "back":{"type":"string"},
                 },
                 "required":["front","back"],
             },

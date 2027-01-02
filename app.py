@@ -53,6 +53,43 @@ def show_input_screen(client,level,language):
             )
         st.rerun()
 
+def flip_card():
+    st.session_state.flipped = not  st.session_state.flipped
+
+def next_card():
+    st.session_state.card_pos = st.session_state.card_pos + 1 
+    st.session_state.flipped = False
+
+def show_flashcards_tab(client,count,language):
+    if st.session_state.cards is None:
+        if st.button("Generate Flashcards"):
+            st.session_state.cards = make_flashcards(
+                client,
+                st.session_state.notes,
+                count,
+                language,
+                st.session_state.log
+            )
+            st.rerun()
+            return
+    cards = st.session_state.cards
+    pos = st.session_state.card_pos % len(cards)
+    card = cards[pos]
+    st.caption(f"Card{pos+1} of {len(cards)}")
+    with st.container(border=True):
+        if st.session_state.flipped:
+            st.markdown("ANSWER")
+            st.write(card["back"])
+        else:
+            st.markdown("QUESTION")
+            st.write(card["front"])
+
+    col1,col2 = st.columns(2)
+    col1.button("Flip",on_click=flip_card)
+    col2.button("Next",on_click=next_card)
+    
+#Main APP Code
+
 st.set_page_config(
     page_title="LECTURE LAB",
     page_icon="🎓",
@@ -79,14 +116,5 @@ with st.sidebar:
             st.header(st.session_state.notes["title"])
             st.header(st.session_state.notes["summary"])
         tab1,tab2,tab3 = st.tabs(["Flashcards","Quiz","Usage"])
-
-def show_flashcards_tab(client,count,language):
-    if st.session_state.cards is None:
-        if st.button("Generate Flashcards"):
-            st.session_state.cards = make_flashcards(
-                client,
-                st.session_state.notes,
-                count,
-                
-            )
-    
+        with tab1:
+            show_flashcards_tab(client,flashcard_count,language)
